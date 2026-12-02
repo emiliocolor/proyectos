@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EmilioColor® - Organizador de Horarios Dinámico">
+    <meta name="author" content="EmilioColor®">
+    
+    <link rel="icon" type="image/png" href="https://emiliocolor.com/img-logos/favicon.png">
+    <link rel="apple-touch-icon" href="https://emiliocolor.com/img-logos/favicon.png">
+    
+    <title>Organizador de Horarios - EmilioColor®</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --primary-blue: #284596;
+            --primary-blue-light: #1d4ed8;
+            --primary-blue-dark: #0d1d50;
+            --primary-gray: #4d4d4d;
+            --primary-gray-light: #a3a3a3;
+            --primary-gray-lighter: #7c7c7c;
+            --primary-gray-dark: #464646;
+            --primary-gray-darker: #303030;
+            --secondary-gray: #808080;
+            --accent-gray: #696969;
+            --light-gray: #f8fafc;
+            --medium-gray: #e2e8f0;
+            --dark-gray: #1e293b;
+            --text-dark: #2c333d;
+            --text-light: #f1f5f9;
+            --header-bg: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 50%, var(--primary-blue-light) 100%);
+            --header-hover: rgba(255, 255, 255, 0.1);
+            --button-gradient: linear-gradient(135deg, var(--primary-gray) 0%, var(--primary-gray-light) 100%);
+            --button-hover-gradient: linear-gradient(135deg, var(--primary-gray-dark) 0%, var(--primary-gray) 100%);
+            --card-gradient: linear-gradient(to bottom right, rgba(255, 255, 255, 0.95) 0%, rgba(240, 240, 240, 0.95) 100%);
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --danger-hover: #dc2626;
+            --footer-bg: linear-gradient(135deg, #010101 0%, #5c5c5c 50%, #000000 100%);
+            --whatsapp-gradient: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            --whatsapp-hover: linear-gradient(135deg, #128C7E 0%, #25D366 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            padding: 0;
+            margin: 0;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+            padding-top: 80px;
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER STYLES */
+        .main-header {
+            background: var(--header-bg);
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .header-logo img {
+            height: 30px;
+        }
+
+        .header-logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .header-logo-subtext {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 5px;
+        }
+
+    .header-nav-link {
+        color: var(--text-light);
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+        /* MAIN CONTENT */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: calc(100vh - 400px);
+        }
+
+        /* FOOTER STYLES */
+        .main-footer {
+            background: var(--footer-bg);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .footer-logo img {
+            height: 47px;
+            margin-bottom: 15px;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-nav h4,
+        .footer-contact h4,
+        .footer-social h4 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .footer-nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-nav-link:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer-contact p {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Estilos del Organizador de Horarios */
+        .calculator-container {
+            background: white;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            border-radius: 0;
+        }
+
+        .calculator h2 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .instruccion {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #7c7c7c;
+            margin-bottom: 25px;
+        }
+
+        .config-selector {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid var(--medium-gray);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .input-box { display: flex; flex-direction: column; gap: 5px; }
+        .input-box label { font-size: 11px; font-weight: bold; color: var(--primary-blue); text-transform: uppercase; }
+        
+        input, select {
+            padding: 10px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 0;
+            font-size: 14px;
+        }
+
+        .btn-group-horario {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-add { background-color: var(--primary-blue); color: white; }
+        .btn-pdf { background-color: #27ae60; color: white; }
+        .btn-del { background-color: #ef4444; color: white; }
+        button:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        #area-pdf { background: white; padding: 15px; border-radius: 0; }
+        #pdf-titulo-display { text-align: center; color: var(--primary-blue); margin-bottom: 15px; display: none; font-size: 24px; font-weight: bold; }
+
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        th { background-color: #34495e; color: white; padding: 12px; border: 1px solid #000; font-size: 14px; }
+        td { border: 1px solid #dee2e6; text-align: center; height: 55px; font-size: 12px; cursor: pointer; position: relative; }
+        
+        .hora-col { background-color: #f8fafc; font-weight: bold; width: 110px; color: #555; cursor: default; }
+        .materia-activa { font-weight: 600; }
+
+        #colorMenu {
+            display: none; 
+            position: absolute; 
+            background: white; 
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+            z-index: 2000; 
+            padding: 15px;
+            border-radius: 0px;
+            min-width: 250px;
+        }
+
+        .menu-section {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .menu-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .menu-section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .color-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .color-option { 
+            width: 35px; 
+            height: 35px; 
+            border-radius: 50%; 
+            display: inline-block; 
+            cursor: pointer; 
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+            margin: 0 auto;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+            border-color: var(--primary-blue);
+        }
+
+        .custom-color-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .custom-color-input {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .custom-color-input input[type="color"] {
+            width: 50px;
+            height: 40px;
+            padding: 2px;
+            border: 1px solid var(--medium-gray);
+            cursor: pointer;
+            border-radius: 0px;
+        }
+
+        .custom-color-input input[type="text"] {
+            flex: 1;
+            padding: 8px;
+            font-size: 12px;
+            border-radius: 0px;
+        }
+
+        .btn-apply {
+            background: var(--primary-blue);
+            color: white;
+            padding: 8px 12px;
+            font-size: 12px;
+            border-radius: 0px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn-apply:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        .delete-option {
+            background-color: #fee2e2;
+            color: var(--danger-color);
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 0px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .delete-option:hover {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .pdf-footer-tag { text-align: center; margin-top: 15px; font-size: 12px; color: #a3a3a3; font-weight: bold; }
+
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-logo {
+                align-items: center;
+            }
+            
+            .footer-social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 120px;
+            }
+            
+            .header-nav-link {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .header-nav-link span {
+                display: none;
+            }
+            
+            .header-nav-link i {
+                font-size: 1.2rem;
+            }
+            
+            .hora-col { width: 85px; font-size: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Contenedor para header dinámico -->
+    <div id="dynamic-header"></div>
+
+    <!-- MAIN CONTENT - Organizador de Horarios -->
+    <main class="main-content">
+        <div class="calculator-container">
+            <div class="calculator">
+                <h2>Mi Organizador de Horario</h2>
+                <p class="instruccion">Clic izquierdo en una materia para personalizar colores</p>
+
+                <div class="config-selector">
+                    <div class="input-box" style="grid-column: span 2;">
+                        <label>Título del Horario (Aparece en el PDF)</label>
+                        <input type="text" id="inputTitulo" placeholder="Ej: Semestre 1" oninput="actualizarTitulo()">
+                    </div>
+                    <div class="input-box">
+                        <label>Materia</label>
+                        <input type="text" id="materia" placeholder="Escriba aquí">
+                    </div>
+                    <div class="input-box">
+                        <label>Día</label>
+                        <select id="dia">
+                            <option value="1">Lunes</option>
+                            <option value="2">Martes</option>
+                            <option value="3">Miércoles</option>
+                            <option value="4">Jueves</option>
+                            <option value="5">Viernes</option>
+                        </select>
+                    </div>
+                    <div class="input-box">
+                        <label>Desde</label>
+                        <select id="horaInicio"></select>
+                    </div>
+                    <div class="input-box">
+                        <label>Hasta</label>
+                        <select id="horaFin"></select>
+                    </div>
+                </div>
+
+                <div class="btn-group-horario">
+                    <button class="btn-add" onclick="agregarBloque()"><i class="fas fa-plus"></i> Añadir</button>
+                    <button class="btn-pdf" onclick="descargarPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
+                    <button class="btn-del" onclick="limpiarTodo()"><i class="fas fa-trash"></i> Limpiar todo</button>
+                </div>
+
+                <div id="area-pdf">
+                    <div id="pdf-titulo-display">Mi Horario</div>
+                    <table id="tablaHorario">
+                        <thead>
+                            <tr>
+                                <th>Hora</th>
+                                <th>Lunes</th>
+                                <th>Martes</th>
+                                <th>Miércoles</th>
+                                <th>Jueves</th>
+                                <th>Viernes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoTabla"></tbody>
+                    </table>
+                    <div class="pdf-footer-tag">
+                        Organizador de Horarios de EmilioColor®
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer con carga dinámica -->
+    <div id="dynamic-footer"></div>
+
+    <div id="colorMenu">
+        <!-- SECCIÓN COLOR DE FONDO -->
+        <div class="menu-section">
+            <div class="menu-section-title">
+                <i class="fas fa-fill-drip"></i> Color de fondo
+            </div>
+            <div class="color-options">
+                <div class="color-option" style="background: #e3f2fd;" onclick="cambiarColorFondo('#e3f2fd')"></div>
+                <div class="color-option" style="background: #e8f5e9;" onclick="cambiarColorFondo('#e8f5e9')"></div>
+                <div class="color-option" style="background: #fff9c4;" onclick="cambiarColorFondo('#fff9c4')"></div>
+                <div class="color-option" style="background: #ffebee;" onclick="cambiarColorFondo('#ffebee')"></div>
+                <div class="color-option" style="background: #f3e5f5;" onclick="cambiarColorFondo('#f3e5f5')"></div>
+                <div class="color-option" style="background: #fff3e0;" onclick="cambiarColorFondo('#fff3e0')"></div>
+            </div>
+            
+            <div class="custom-color-container" style="margin-top: 10px;">
+                <div class="custom-color-input">
+                    <input type="color" id="customBgColorPicker" value="#e3f2fd">
+                    <input type="text" id="customBgColorHex" placeholder="#e3f2fd" value="#e3f2fd">
+                </div>
+                <div class="btn-apply" onclick="aplicarColorFondoPersonalizado()">
+                    <i class="fas fa-check"></i> Aplicar color de fondo
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN COLOR DE TEXTO -->
+        <div class="menu-section">
+            <div class="menu-section-title">
+                <i class="fas fa-font"></i> Color de texto
+            </div>
+            <div class="color-options">
+                <div class="color-option" style="background: #000000;" onclick="cambiarColorTexto('#000000')"></div>
+                <div class="color-option" style="background: #ffffff; border: 1px solid #ccc;" onclick="cambiarColorTexto('#ffffff')"></div>
+                <div class="color-option" style="background: #dc2626;" onclick="cambiarColorTexto('#dc2626')"></div>
+                <div class="color-option" style="background: #2563eb;" onclick="cambiarColorTexto('#2563eb')"></div>
+                <div class="color-option" style="background: #16a34a;" onclick="cambiarColorTexto('#16a34a')"></div>
+                <div class="color-option" style="background: #9333ea;" onclick="cambiarColorTexto('#9333ea')"></div>
+            </div>
+            
+            <div class="custom-color-container" style="margin-top: 10px;">
+                <div class="custom-color-input">
+                    <input type="color" id="customTextColorPicker" value="#000000">
+                    <input type="text" id="customTextColorHex" placeholder="#000000" value="#000000">
+                </div>
+                <div class="btn-apply" onclick="aplicarColorTextoPersonalizado()">
+                    <i class="fas fa-check"></i> Aplicar color de texto
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN ELIMINAR -->
+        <div class="menu-section">
+            <div class="delete-option" onclick="eliminarMateria()">
+                <i class="fas fa-trash"></i> Eliminar materia
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const inicioRango = 13, finRango = 20;
+        const cuerpo = document.getElementById('cuerpoTabla');
+        let celdaObjetivo = null;
+
+        // Población de selects y tabla
+        for(let h = inicioRango; h <= finRango; h++) {
+            document.getElementById('horaInicio').innerHTML += `<option value="${h}">${h}:00</option>`;
+            document.getElementById('horaFin').innerHTML += `<option value="${h+1}">${h+1}:00</option>`;
+            
+            let fila = `<tr><td class="hora-col">${h}:00 - ${h+1}:00</td>` + 
+                [1,2,3,4,5].map(d => `<td id="cell-${h}-${d}" onclick="abrirMenuColores(event, this)"></td>`).join('') + `</tr>`;
+            cuerpo.innerHTML += fila;
+        }
+
+        // Sincronizar color pickers con inputs hex
+        document.getElementById('customBgColorPicker').addEventListener('input', function(e) {
+            document.getElementById('customBgColorHex').value = e.target.value;
+        });
+
+        document.getElementById('customBgColorHex').addEventListener('input', function(e) {
+            let hex = e.target.value;
+            if (/^#[0-9A-F]{6}$/i.test(hex)) {
+                document.getElementById('customBgColorPicker').value = hex;
+            }
+        });
+
+        document.getElementById('customTextColorPicker').addEventListener('input', function(e) {
+            document.getElementById('customTextColorHex').value = e.target.value;
+        });
+
+        document.getElementById('customTextColorHex').addEventListener('input', function(e) {
+            let hex = e.target.value;
+            if (/^#[0-9A-F]{6}$/i.test(hex)) {
+                document.getElementById('customTextColorPicker').value = hex;
+            }
+        });
+
+        function actualizarTitulo() {
+            const val = document.getElementById('inputTitulo').value;
+            document.getElementById('pdf-titulo-display').innerText = val || "Mi Horario";
+        }
+
+        // Carga de Datos Locales
+        window.onload = () => {
+            const guardado = localStorage.getItem('titulo-pdf');
+            if(guardado) {
+                document.getElementById('inputTitulo').value = guardado;
+                actualizarTitulo();
+            }
+
+            Object.keys(localStorage).forEach(key => {
+                if(key.startsWith('cell-')) {
+                    const celda = document.getElementById(key);
+                    if(celda) {
+                        try {
+                            const data = JSON.parse(localStorage.getItem(key));
+                            celda.innerText = data.nombre;
+                            celda.style.backgroundColor = data.bgColor || data.color || '#e3f2fd';
+                            celda.style.color = data.textColor || '#000000';
+                            celda.classList.add('materia-activa');
+                        } catch(e) {}
+                    }
+                }
+            });
+        };
+
+        function agregarBloque() {
+            const materia = document.getElementById('materia').value;
+            const dia = document.getElementById('dia').value;
+            const hIn = parseInt(document.getElementById('horaInicio').value);
+            const hFi = parseInt(document.getElementById('horaFin').value);
+            if(!materia.trim() || hIn >= hFi) return;
+
+            for(let i = hIn; i < hFi; i++) {
+                const id = `cell-${i}-${dia}`;
+                const celda = document.getElementById(id);
+                if(celda) {
+                    celda.innerText = materia;
+                    celda.style.backgroundColor = "#e3f2fd";
+                    celda.style.color = "#000000";
+                    celda.classList.add('materia-activa');
+                    localStorage.setItem(id, JSON.stringify({
+                        nombre: materia, 
+                        bgColor: "#e3f2fd",
+                        textColor: "#000000"
+                    }));
+                }
+            }
+            document.getElementById('materia').value = "";
+        }
+
+        function abrirMenuColores(e, celda) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            if(celda.innerText === "") return;
+            
+            celdaObjetivo = celda;
+            const menu = document.getElementById('colorMenu');
+            
+            // Posicionar el menú cerca de la celda
+            const rect = celda.getBoundingClientRect();
+            menu.style.display = 'block';
+            menu.style.left = (rect.left + window.scrollX) + 'px';
+            menu.style.top = (rect.bottom + window.scrollY + 5) + 'px';
+            
+            // Cargar los colores actuales en los selectores
+            const bgColor = celda.style.backgroundColor;
+            const textColor = celda.style.color;
+            
+            if (bgColor) {
+                const bgHex = rgbToHex(bgColor);
+                document.getElementById('customBgColorPicker').value = bgHex;
+                document.getElementById('customBgColorHex').value = bgHex;
+            }
+            
+            if (textColor) {
+                const textHex = rgbToHex(textColor);
+                document.getElementById('customTextColorPicker').value = textHex;
+                document.getElementById('customTextColorHex').value = textHex;
+            }
+        }
+
+        // Función para convertir rgb a hex
+        function rgbToHex(rgb) {
+            if (rgb.startsWith('#')) return rgb;
+            
+            const match = rgb.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+            if (!match) return '#000000';
+            
+            const r = parseInt(match[1]).toString(16).padStart(2, '0');
+            const g = parseInt(match[2]).toString(16).padStart(2, '0');
+            const b = parseInt(match[3]).toString(16).padStart(2, '0');
+            
+            return `#${r}${g}${b}`;
+        }
+
+        function cambiarColorFondo(color) {
+            if(celdaObjetivo) {
+                celdaObjetivo.style.backgroundColor = color;
+                guardarCambios();
+            }
+        }
+
+        function cambiarColorTexto(color) {
+            if(celdaObjetivo) {
+                celdaObjetivo.style.color = color;
+                guardarCambios();
+            }
+        }
+
+        function aplicarColorFondoPersonalizado() {
+            if(celdaObjetivo) {
+                const color = document.getElementById('customBgColorHex').value;
+                if (/^#[0-9A-F]{6}$/i.test(color)) {
+                    cambiarColorFondo(color);
+                } else {
+                    alert('Por favor ingresa un color hexadecimal válido (ej: #3498db)');
+                }
+            }
+        }
+
+        function aplicarColorTextoPersonalizado() {
+            if(celdaObjetivo) {
+                const color = document.getElementById('customTextColorHex').value;
+                if (/^#[0-9A-F]{6}$/i.test(color)) {
+                    cambiarColorTexto(color);
+                } else {
+                    alert('Por favor ingresa un color hexadecimal válido (ej: #000000)');
+                }
+            }
+        }
+
+        function guardarCambios() {
+            if(celdaObjetivo) {
+                // Obtener datos actuales
+                const datosGuardados = localStorage.getItem(celdaObjetivo.id);
+                let datos = {};
+                
+                if (datosGuardados) {
+                    try {
+                        datos = JSON.parse(datosGuardados);
+                    } catch(e) {
+                        datos = {nombre: celdaObjetivo.innerText};
+                    }
+                } else {
+                    datos = {nombre: celdaObjetivo.innerText};
+                }
+                
+                // Actualizar colores
+                datos.bgColor = celdaObjetivo.style.backgroundColor;
+                datos.textColor = celdaObjetivo.style.color;
+                datos.nombre = celdaObjetivo.innerText;
+                
+                localStorage.setItem(celdaObjetivo.id, JSON.stringify(datos));
+            }
+        }
+
+        function eliminarMateria() {
+            if(celdaObjetivo && celdaObjetivo.innerText !== "") {
+                if(confirm(`¿Eliminar la materia "${celdaObjetivo.innerText}"?`)) {
+                    celdaObjetivo.innerText = "";
+                    celdaObjetivo.style.backgroundColor = "";
+                    celdaObjetivo.style.color = "";
+                    celdaObjetivo.classList.remove('materia-activa');
+                    localStorage.removeItem(celdaObjetivo.id);
+                    document.getElementById('colorMenu').style.display = 'none';
+                }
+            }
+        }
+
+        // Cerrar menú al hacer clic fuera
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('colorMenu');
+            if (!menu.contains(e.target)) {
+                menu.style.display = 'none';
+            }
+        });
+
+        function descargarPDF() {
+            const valTitulo = document.getElementById('inputTitulo').value;
+            localStorage.setItem('titulo-pdf', valTitulo);
+            
+            const tituloDisp = document.getElementById('pdf-titulo-display');
+            tituloDisp.style.display = "block";
+            
+            const opciones = {
+                margin: [10, 5, 10, 5],
+                filename: 'horario_emiliocolor.pdf',
+                html2canvas: { scale: 3, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'letter', orientation: 'landscape' }
+            };
+            
+            html2pdf().set(opciones).from(document.getElementById('area-pdf')).save().then(() => {
+                tituloDisp.style.display = "none";
+            });
+        }
+
+        function limpiarTodo() {
+            if(confirm("¿Estás seguro de borrar todo el horario?")) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+    </script>
+    <script src="script-herramientas.js"></script>
+</body>
+</html>

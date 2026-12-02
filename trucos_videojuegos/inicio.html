@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EmilioColor® - Trucos y Códigos para Videojuegos">
+    <meta name="keywords" content="trucos videojuegos, códigos videojuegos, cheats">
+    <meta name="author" content="EmilioColor®">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="EmilioColor®">
+    <meta property="og:title" content="Trucos y Códigos para Videojuegos">
+    <meta property="og:description" content="Los mejores trucos y códigos para tus videojuegos favoritos.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://emiliocolor.com/trucos/">
+    <meta property="og:image" content="https://emiliocolor.com/assets/img/og-image.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Trucos y Códigos para Videojuegos">
+    <meta name="twitter:description" content="Los mejores trucos y códigos para tus videojuegos favoritos">
+    <meta name="twitter:image" content="https://emiliocolor.com/assets/img/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://emiliocolor.com/img-logos/favicon.png">
+    <link rel="apple-touch-icon" href="https://emiliocolor.com/img-logos/favicon.png">
+    <title>Trucos y Códigos para Videojuegos - EmilioColor®</title>
+
+    <!-- CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://emiliocolor.com/trucos/">
+
+    <style>
+        :root {
+            --primary-blue: #284596;
+            --primary-blue-light: #1d4ed8;
+            --primary-blue-dark: #0d1d50;
+            --primary-gray: #4d4d4d;
+            --primary-gray-light: #a3a3a3;
+            --primary-gray-lighter: #7c7c7c;
+            --primary-gray-dark: #464646;
+            --primary-gray-darker: #303030;
+            --secondary-gray: #808080;
+            --accent-gray: #696969;
+            --light-gray: #f8fafc;
+            --medium-gray: #e2e8f0;
+            --dark-gray: #1e293b;
+            --text-dark: #2c333d;
+            --text-light: #f1f5f9;
+            --header-bg: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 50%, var(--primary-blue-light) 100%);
+            --header-hover: rgba(255, 255, 255, 0.1);
+            --button-gradient: linear-gradient(135deg, var(--primary-gray) 0%, var(--primary-gray-light) 100%);
+            --button-hover-gradient: linear-gradient(135deg, var(--primary-gray-dark) 0%, var(--primary-gray) 100%);
+            --card-gradient: linear-gradient(to bottom right, rgba(255, 255, 255, 0.95) 0%, rgba(240, 240, 240, 0.95) 100%);
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --danger-hover: #dc2626;
+            --footer-bg: linear-gradient(135deg, #010101 0%, #5c5c5c 50%, #000000 100%);
+            --whatsapp-gradient: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            --whatsapp-hover: linear-gradient(135deg, #128C7E 0%, #25D366 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            padding: 0;
+            margin: 0;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+            padding-top: 80px;
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER STYLES */
+        .main-header {
+            background: var(--header-bg);
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .header-logo img {
+            height: 30px;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 5px;
+        }
+
+        .header-nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: calc(100vh - 400px);
+        }
+
+        /* FOOTER STYLES */
+        .main-footer {
+            background: var(--footer-bg);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* RESPONSIVE STYLES */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 120px;
+            }
+            
+            .header-nav-link {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .header-nav-link span {
+                display: none;
+            }
+            
+            .header-nav-link i {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* PAGE TITLE */
+        .page-title {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: var(--primary-gray);
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        /* GAME CARDS GRID */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .game-card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .game-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .game-card-image.icon-placeholder {
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .game-card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+        }
+
+        .game-card-description {
+            color: var(--primary-gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+            line-height: 1.7;
+        }
+
+        .game-card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .game-tag {
+            background: var(--light-gray);
+            color: var(--primary-gray);
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .game-card-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--primary-blue);
+            color: white;
+            padding: 14px 24px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .game-card-link:hover {
+            background: var(--primary-blue-dark);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .game-card-link i {
+            transition: transform 0.3s ease;
+        }
+
+        .game-card-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* SECTION DIVIDER */
+        .section-divider {
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+        }
+
+        .section-divider h2 {
+            color: var(--primary-blue);
+            font-weight: 600;
+            display: inline-block;
+            background: var(--light-gray);
+            padding: 0 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--medium-gray);
+            z-index: 0;
+        }
+
+        /* INFO BOX */
+        .info-box {
+            background: white;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .info-box h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .info-box p {
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .info-box ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .info-box li {
+            margin-bottom: 8px;
+        }
+
+        /* CREDITS SECTION */
+        .credits-section {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-top: 60px;
+        }
+
+        .credits-section h2 {
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .credits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .credit-item {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .credit-item img {
+            width: 100%;
+            max-width: 150px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: var(--light-gray);
+        }
+
+        .credit-item p {
+            font-size: 0.85rem;
+            color: var(--primary-gray);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .credit-item a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .credit-item a:hover {
+            text-decoration: underline;
+        }
+
+        .credits-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--primary-gray-lighter);
+            padding-top: 20px;
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-card-image {
+                height: 180px;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .credits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .credits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor para header dinámico -->
+    <div id="dynamic-header"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <h1 class="page-title">
+            Trucos y Códigos para Videojuegos
+        </h1>
+        <p class="page-subtitle">
+            Los mejores trucos, códigos y secretos para tus juegos favoritos. ¡Selecciona un juego y empieza a jugar con ventaja!
+        </p>
+
+        <!-- Games Grid -->
+        <div class="games-grid">
+            
+            <!-- Age of Empires II -->
+            <div class="game-card">
+                <div class="game-card-image">
+                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/813780/header.jpg" alt="Age of Empires II" onerror="this.style.display='none'; this.parentElement.classList.add('icon-placeholder'); this.parentElement.innerHTML='<i class=\'fas fa-chess-king\'></i>';">
+                </div>
+                <div class="game-card-content">
+                    <h2 class="game-card-title">Age of Empires II</h2>
+                    <p class="game-card-description">
+                        Domina el campo de batalla con los trucos clásicos de recursos, unidades especiales y poderes ocultos. Desde el mítico "how do you turn this on" hasta los trucos de la Definitive Edition.
+                    </p>
+                    <div class="game-card-tags">
+                        <span class="game-tag">Recursos</span>
+                        <span class="game-tag">Unidades</span>
+                        <span class="game-tag">Victoria</span>
+                    </div>
+                    <a href="trucos_age_of_empires_ii.html" class="game-card-link">
+                        <i class="fas fa-arrow-right"></i>
+                        Ver Trucos
+                    </a>
+                </div>
+            </div>
+
+            <!-- GTA V -->
+            <div class="game-card">
+                <div class="game-card-image">
+                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg" alt="GTA V" onerror="this.style.display='none'; this.parentElement.classList.add('icon-placeholder'); this.parentElement.innerHTML='<i class=\'fas fa-car\'></i>';">
+                </div>
+                <div class="game-card-content">
+                    <h2 class="game-card-title">GTA V</h2>
+                    <p class="game-card-description">
+                        Transforma Los Santos con los códigos de celular para el modo historia. Armas, vehículos, invencibilidad, efectos especiales y mucho más. Solo para modo historia.
+                    </p>
+                    <div class="game-card-tags">
+                        <span class="game-tag">Códigos de Celular</span>
+                        <span class="game-tag">Vehículos</span>
+                        <span class="game-tag">Modo Historia</span>
+                    </div>
+                    <a href="trucos_gta_v.html" class="game-card-link">
+                        <i class="fas fa-arrow-right"></i>
+                        Ver Códigos
+                    </a>
+                </div>
+            </div>
+
+            <!-- LEGO Jurassic World -->
+            <div class="game-card">
+                <div class="game-card-image">
+                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/352400/header.jpg" alt="LEGO Jurassic World" onerror="this.style.display='none'; this.parentElement.classList.add('icon-placeholder'); this.parentElement.innerHTML='<i class=\'fas fa-dragon\'></i>';">
+                </div>
+                <div class="game-card-content">
+                    <h2 class="game-card-title">LEGO Jurassic World</h2>
+                    <p class="game-card-description">
+                        Desbloquea todos los personajes, dinosaurios y vehículos con los códigos secretos. Incluye trucos de ladrillos rojos, extras y la guía completa del juego.
+                    </p>
+                    <div class="game-card-tags">
+                        <span class="game-tag">Personajes</span>
+                        <span class="game-tag">Dinosaurios</span>
+                        <span class="game-tag">Ladrillos Rojos</span>
+                    </div>
+                    <a href="trucos_lego_jurassic_world.html" class="game-card-link">
+                        <i class="fas fa-arrow-right"></i>
+                        Ver Trucos
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Credits Section -->
+        <div class="credits-section">
+            <h2>Créditos de Imágenes</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: var(--primary-gray);">
+                Las imágenes utilizadas en esta página son propiedad de sus respectivos dueños y se usan únicamente con fines informativos.
+            </p>
+            
+            <div class="credits-grid">
+                <div class="credit-item">
+                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/813780/header.jpg" alt="Age of Empires II">
+                    <p><strong>Age of Empires II</strong><br>Imagen de portada oficial<br>© Microsoft / Forgotten Empires</p>
+                </div>
+                <div class="credit-item">
+                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg" alt="GTA V">
+                    <p><strong>Grand Theft Auto V</strong><br>Imagen de portada oficial<br>© Rockstar Games</p>
+                </div>
+                <div class="credit-item">
+                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/352400/header.jpg" alt="LEGO Jurassic World">
+                    <p><strong>LEGO Jurassic World</strong><br>Imagen de portada oficial<br>© TT Games / Warner Bros. / LEGO</p>
+                </div>
+            </div>
+
+            <p class="credits-note">
+                Las imágenes son propiedad de sus respectivos titulares de derechos y se utilizan aquí bajo el principio de uso legítimo (fair use) con fines informativos y educativos. 
+                Si eres titular de algún derecho y deseas que se retire alguna imagen, por favor contacta con nosotros.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- Contenedor para footer dinámico -->
+    <div id="footer-container"></div>
+
+    <!-- Script dinámico de header/footer -->
+    <script src="script-herramientas.js"></script>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Configurar eventos al cargar el DOM
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar si las funciones de carga existen
+            if (typeof loadHeader === 'function') loadHeader();
+            if (typeof loadFooter === 'function') loadFooter();
+        });
+    </script>
+
+</body>
+</html>
