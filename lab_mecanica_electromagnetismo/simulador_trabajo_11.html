@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Conservación de la Energía Mecánica en Pista - ESCOM IPN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --border-color: #e2e8f0;
+            --text-main: #1e293b;
+            --primary: #0f172a;
+            --btn-dark-blue: #1c62d2;
+            --info-gray: #f1f5f9;
+            --electric-blue: #0b5fff;
+            --electric-blue-dark: #0043c9;
+            --electric-blue-light: #4d8cff;
+        }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* ===== BARRA SUPERIOR ===== */
+        .top-utility-bar {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .top-utility-bar .mode-btn {
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+        }
+        .top-utility-bar .btn {
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            border-radius: 8px;
+        }
+
+        /* ===== HEADER ===== */
+        .institutional-header {
+            text-align: center;
+            margin: 0 0 24px 0;
+            padding: 0;
+            width: 100%;
+            max-width: 1100px;
+        }
+        .logos-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .logo-slot {
+            width: 70px;
+            height: 70px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            padding: 6px;
+            overflow: hidden;
+        }
+        .logo-slot img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .titles-col { flex: 1; text-align: center; min-width: 0; }
+        .inst-title-1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 4px 0;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+        .inst-title-2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+            margin: 0 0 8px 0;
+            line-height: 1.2;
+        }
+        .inst-title-3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--btn-dark-blue);
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .sim-container {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        /* ===== PANELES ===== */
+        .card-panel {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 22px 26px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            max-width: 100%;
+            min-width: 0;
+        }
+        .card-panel h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-panel h3 i { color: var(--btn-dark-blue); font-size: 0.95rem; }
+        .enunciado-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #334155;
+            margin: 0;
+            padding: 14px 18px;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+        .enunciado-text strong { color: #0f172a; }
+
+        .enunciado-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+            align-items: center;
+        }
+
+        /* ===== TOOLBAR & CONTROLES ===== */
+        .canvas-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+        }
+        .geoboard-options-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            background: #f1f5f9;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.82rem;
+        }
+        .option-control {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+        .option-control label {
+            font-weight: 600;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .option-value-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: #ffffff;
+            color: var(--btn-dark-blue);
+            border: 1px solid #cbd5e1;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .mode-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 7px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .mode-btn:hover { background: #f1f5f9; }
+        .mode-btn.badge-btn-blue {
+            background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd;
+        }
+        .mode-btn.badge-btn-blue:hover { background: #bfdbfe; }
+        .mode-btn.badge-btn-amber {
+            background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+        }
+        .mode-btn.badge-btn-amber:hover { background: #fde68a; }
+
+        /* ===== GRID LAYOUT ===== */
+        .sim-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            min-width: 0;
+        }
+        .sim-grid > * { min-width: 0; }
+
+        /* ===== CANVAS ===== */
+        .canvas-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.03);
+            padding: 6px;
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+        canvas {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            background: #ffffff;
+        }
+        .canvas-container canvas {
+            width: 100%;
+            height: auto;
+        }
+
+        /* ===== TELEMETRÍA ===== */
+        .telemetry-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .telemetry-item {
+            background: var(--info-gray);
+            padding: 12px 14px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            border: 1px solid var(--border-color);
+        }
+        .telemetry-item .label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b;
+        }
+        .telemetry-item .value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .telemetry-item .value .unit {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #64748b;
+            margin-left: 2px;
+        }
+
+        /* ===== CONTROLES ===== */
+        .control-group {
+            margin-bottom: 14px;
+        }
+        .control-group:last-child { margin-bottom: 0; }
+        .control-group label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+        .control-group label .value-display {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--btn-dark-blue);
+            background: #eef2f6;
+            padding: 2px 10px;
+            border-radius: 4px;
+        }
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #e2e8f0;
+            border-radius: 3px;
+            outline: none;
+            transition: background 0.15s;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--btn-dark-blue);
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 4px rgba(28, 98, 210, 0.35);
+            transition: transform 0.1s;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--btn-dark-blue);
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 4px rgba(28, 98, 210, 0.35);
+        }
+
+        /* ===== MEMORIA DE CÁLCULO ===== */
+        .calc-memory {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
+            line-height: 1.8;
+            color: #1e293b;
+            background: #f8fafc;
+            padding: 16px 20px;
+            border-radius: 8px;
+            border: 1px dashed var(--border-color);
+            overflow-x: auto;
+            word-break: break-word;
+            white-space: normal;
+            width: 100%;
+            max-width: 100%;
+        }
+        .calc-memory .line {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .calc-memory .highlight {
+            color: var(--btn-dark-blue);
+            font-weight: 600;
+        }
+        .calc-memory .result {
+            color: #16a34a;
+            font-weight: 700;
+            font-size: 1.02rem;
+        }
+
+        /* ===== BOTÓN Y PANEL DE FUNDAMENTO ===== */
+        .fundamento-box {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border-color);
+        }
+        .fundamento-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .fundamento-btn:hover {
+            background: #eef2f6;
+            border-color: var(--btn-dark-blue);
+            color: var(--btn-dark-blue);
+        }
+        .fundamento-btn i.fa-lightbulb { color: var(--btn-dark-blue); }
+        .fundamento-btn .chevron {
+            font-size: 0.78rem;
+            color: #64748b;
+            transition: transform 0.2s ease;
+        }
+        .fundamento-btn.open .chevron { transform: rotate(180deg); }
+        .fundamento-panel {
+            display: none;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: #334155;
+            background: #f8fafc;
+            padding: 16px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .fundamento-panel.open { display: block; }
+        .fundamento-panel p { margin: 0 0 10px 0; }
+        .fundamento-panel p:last-child { margin-bottom: 0; }
+        .fundamento-panel .highlight {
+            color: var(--btn-dark-blue);
+            font-weight: 600;
+        }
+
+        /* ===== BUTTONS & MODAL ===== */
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.15s ease, transform 0.1s ease;
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn:hover { opacity: 0.9; }
+        .btn-primary {
+            background: var(--btn-dark-blue);
+            color: #ffffff;
+            box-shadow: 0 2px 4px rgba(28, 98, 210, 0.15);
+        }
+        .btn-outline {
+            background: #ffffff;
+            color: var(--btn-dark-blue);
+            border: 1px solid var(--border-color);
+        }
+        .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+        .btn-danger {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(2px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-card {
+            background: var(--card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            max-width: 500px;
+            width: 100%;
+            padding: 24px 26px;
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.15);
+        }
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .modal-icon-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--info-gray);
+            border: 1px solid #cbd5e1;
+            color: var(--btn-dark-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+        }
+        .modal-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0;
+        }
+        .modal-body {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #334155;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 13px 15px;
+            margin-bottom: 18px;
+        }
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* ===== FOOTER ===== */
+        .sim-footer {
+            width: 100%;
+            max-width: 1100px;
+            padding: 12px 0 32px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .footer-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #64748b;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+        .footer-link-btn:hover {
+            color: #334155;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 820px) {
+            .sim-grid { grid-template-columns: 1fr; }
+            .telemetry-grid { grid-template-columns: 1fr 1fr; }
+            .logos-row { gap: 10px; }
+            .logo-slot { width: 56px; height: 56px; }
+            .inst-title-1 { font-size: 0.92rem; }
+            .inst-title-2 { font-size: 0.8rem; }
+            .inst-title-3 { font-size: 0.88rem; }
+            body { padding: 12px; }
+            .card-panel { padding: 16px 18px; }
+            .calc-memory { font-size: 0.8rem; padding: 12px 14px; }
+        }
+        @media (max-width: 480px) {
+            .telemetry-grid { grid-template-columns: 1fr; }
+            .btn-row { flex-direction: column; }
+            .btn { width: 100%; }
+            .calc-memory { font-size: 0.74rem; padding: 10px 12px; }
+            .top-utility-bar { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+<script>
+    (function() {
+        const sesion = sessionStorage.getItem("simuladorAutorizado");
+        const paginaActual = "simulador_trabajo_11.html"; 
+        if (!sesion || sesion !== paginaActual) {
+            window.location.href = "login.html";
+        }
+    })();
+</script>
+    <!-- MODAL DE INSTRUCCIONES -->
+    <div class="modal-backdrop" id="instruccionesModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-icon-circle">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <h3 class="modal-title">Instrucciones de Uso</h3>
+            </div>
+            <div class="modal-body">
+                <p style="margin:0 0 8px 0;">Ajuste la <strong>masa del carrito (m)</strong>, la <strong>altura inicial (h<sub>A</sub>)</strong>, la <strong>rapidez inicial (v<sub>A</sub>)</strong> y la <strong>altura del punto C (h<sub>C</sub>)</strong> con los controles deslizantes.</p>
+                <p style="margin:0 0 8px 0;">Use el botón <strong>Animar Recorrido</strong> para observar cómo el carrito desciende sin fricción desde el punto A hasta el punto B y sube hacia C.</p>
+                <p style="margin:0;">Consulte en la telemetría la <strong>velocidad en el punto B (v<sub>B</sub>)</strong>, la <strong>velocidad en C (v<sub>C</sub>)</strong> y la <strong>energía mecánica total (E)</strong>.</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="cerrarInstrucciones()">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BARRA SUPERIOR -->
+    <div class="top-utility-bar">
+        <button class="mode-btn" onclick="abrirInstrucciones()">
+            <i class="fas fa-question-circle" style="color: var(--btn-dark-blue);"></i>
+            Instrucciones
+        </button>
+        <button class="btn btn-danger" onclick="cerrarSesion()">
+            <i class="fas fa-sign-out-alt"></i>
+            Cerrar Sesión
+        </button>
+    </div>
+
+    <!-- HEADER -->
+    <header class="institutional-header">
+        <div class="logos-row">
+            <div class="logo-slot">
+                <img src="logo_ipn.png" alt="Logo IPN" onerror="this.style.display='none'">
+            </div>
+            <div class="titles-col">
+                <p class="inst-title-1">Instituto Politécnico Nacional</p>
+                <p class="inst-title-2">Escuela Superior de Cómputo</p>
+                <h1 class="inst-title-3">Laboratorio Virtual de Mecánica — Conservación de la Energía Mecánica</h1>
+            </div>
+            <div class="logo-slot">
+                <img src="log.png" alt="Logo ESCOM" onerror="this.style.display='none'">
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN SIMULATOR -->
+    <main class="sim-container">
+
+        <!-- 1. ENUNCIADO GENERAL -->
+        <section class="card-panel">
+            <h3><i class="fas fa-book-open"></i> Enunciado General</h3>
+            <p class="enunciado-text">
+                Un carrito de <strong>8 kg</strong> parte desde el punto <strong>A</strong> (a una altura de <strong>20 m</strong>) con una velocidad inicial de <strong>7 m/s</strong> en su descenso por una pista curva hacia el punto <strong>B</strong> (en la base, <strong>0 m</strong>) y continúa hacia el punto <strong>C</strong> (a <strong>8 m</strong> de altura). Desprecie la fricción y calcule la velocidad cuando el carrito llega al punto <strong>B</strong>.
+            </p>
+
+            <div class="fundamento-box">
+                <button type="button" class="fundamento-btn" id="fundamentoBtn" onclick="toggleFundamento()" aria-expanded="false">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Fundamento Matemático y Físico</span>
+                    <i class="fas fa-chevron-down chevron"></i>
+                </button>
+                <div class="fundamento-panel" id="fundamentoPanel">
+                    <p>
+                        <strong>Conservación de la energía mecánica:</strong> Al despreciar la fricción, las fuerzas no conservativas no realizan trabajo, por lo que la energía mecánica total permanece constante entre el punto A y el punto B:
+                        <span class="highlight">E<sub>A</sub> = E<sub>B</sub></span>, es decir,
+                        <span class="highlight">K<sub>A</sub> + U<sub>A</sub> = K<sub>B</sub> + U<sub>B</sub></span>.
+                    </p>
+                    <p>
+                        <strong>Desarrollo algebraico:</strong> Tomando el nivel de referencia en la base B (<span class="highlight">h<sub>B</sub> = 0</span>), la energía potencial en B es nula (<span class="highlight">U<sub>B</sub> = 0</span>):
+                        <span class="highlight">½ m v<sub>A</sub>² + m g h<sub>A</sub> = ½ m v<sub>B</sub>²</span>.
+                    </p>
+                    <p>
+                        <strong>Rapidez en el punto B:</strong> Simplificando la masa <span class="highlight">m</span> en ambos lados de la ecuación y despejando <span class="highlight">v<sub>B</sub></span> se obtiene:
+                        <span class="highlight">v<sub>B</sub> = √(v<sub>A</sub>² + 2 g h<sub>A</sub>)</span>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="enunciado-actions">
+                <div class="btn-row">
+                    <button class="btn btn-outline" onclick="resetValues()">
+                        <i class="fas fa-undo-alt"></i> Restablecer Valores
+                    </button>
+                    <button class="btn btn-primary" onclick="updateAll()">
+                        <i class="fas fa-sync-alt"></i> Actualizar Simulación
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SIMULACIÓN GRÁFICA EN CANVAS -->
+        <section class="card-panel">
+            <h3><i class="fas fa-route"></i> Simulación Gráfica — Descenso sin Fricción en la Pista</h3>
+
+            <div class="canvas-toolbar">
+                <div class="toolbar-group">
+                    <button class="mode-btn badge-btn-amber" id="btnAnimateTrack" onclick="toggleTrackAnimation()">
+                        <i class="fas fa-play"></i> Animar Recorrido
+                    </button>
+                    <button class="mode-btn badge-btn-blue" onclick="setTrackToPointA()">
+                        <i class="fas fa-step-backward"></i> Ubicar en Punto A
+                    </button>
+                </div>
+                <div class="toolbar-group">
+                    <span class="option-value-badge" id="trackProgressBadge">Posición: Punto A (h = 20.0 m | v = 7.00 m/s)</span>
+                </div>
+            </div>
+
+            <div class="geoboard-options-bar">
+                <div class="option-control">
+                    <label style="cursor:pointer;">
+                        <input type="checkbox" id="showVectorsChk" checked onchange="updateUI()" style="accent-color:var(--btn-dark-blue);">
+                        Mostrar vector velocidad tangencial (v) y cotas
+                    </label>
+                </div>
+                <div class="option-control">
+                    <label style="cursor:pointer;">
+                        <input type="checkbox" id="showGhostChk" checked onchange="updateUI()" style="accent-color:var(--btn-dark-blue);">
+                        Mostrar posición inicial en el punto A
+                    </label>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="simCanvas" width="840" height="360"></canvas>
+            </div>
+        </section>
+
+        <!-- GRID: TELEMETRÍA + CONTROLES -->
+        <div class="sim-grid">
+
+            <!-- 3. TELEMETRÍA -->
+            <section class="card-panel">
+                <h3><i class="fas fa-chart-line"></i> Telemetría</h3>
+                <div class="telemetry-grid">
+                    <div class="telemetry-item">
+                        <span class="label">Velocidad en Punto B (v<sub>B</sub>)</span>
+                        <span class="value" id="telemetryVB" style="color:#16a34a;">21.01 <span class="unit">m/s</span></span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="label">Energía Mecánica Total (E)</span>
+                        <span class="value" id="telemetryETotal" style="color:#2563eb;">1765.60 <span class="unit">J</span></span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="label">Energía Cinética Inicial (K<sub>A</sub>)</span>
+                        <span class="value" id="telemetryKA">196.00 <span class="unit">J</span></span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="label">Energía Potencial Inicial (U<sub>A</sub>)</span>
+                        <span class="value" id="telemetryUA">1569.60 <span class="unit">J</span></span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="label">Velocidad en Punto C (v<sub>C</sub>)</span>
+                        <span class="value" id="telemetryVC">16.86 <span class="unit">m/s</span></span>
+                    </div>
+                    <div class="telemetry-item">
+                        <span class="label">Energía Cinética en B (K<sub>B</sub>)</span>
+                        <span class="value" id="telemetryKB">1765.60 <span class="unit">J</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTROLES -->
+            <section class="card-panel">
+                <h3><i class="fas fa-sliders-h"></i> Controles de Simulación</h3>
+                <div class="control-group">
+                    <label for="massRange">Masa del carrito (m) <span class="value-display" id="massDisplay">8 kg</span></label>
+                    <input type="range" id="massRange" min="1" max="50" value="8" step="1">
+                </div>
+                <div class="control-group">
+                    <label for="heightARange">Altura inicial en A (h<sub>A</sub>) <span class="value-display" id="heightADisplay">20 m</span></label>
+                    <input type="range" id="heightARange" min="5" max="40" value="20" step="1">
+                </div>
+                <div class="control-group">
+                    <label for="velARange">Velocidad inicial en A (v<sub>A</sub>) <span class="value-display" id="velADisplay">7 m/s</span></label>
+                    <input type="range" id="velARange" min="0" max="20" value="7" step="0.5">
+                </div>
+                <div class="control-group">
+                    <label for="heightCRange">Altura del punto C (h<sub>C</sub>) <span class="value-display" id="heightCDisplay">8 m</span></label>
+                    <input type="range" id="heightCRange" min="0" max="25" value="8" step="1">
+                </div>
+            </section>
+
+        </div>
+
+        <!-- 4. DIAGRAMA DE ENERGÍAS + 5. MEMORIA DE CÁLCULO -->
+        <div class="sim-grid">
+            <section class="card-panel">
+                <h3><i class="fas fa-chart-bar"></i> Balance de Energía Mecánica (A → B → C)</h3>
+                <div class="canvas-container">
+                    <canvas id="energyCanvas" width="440" height="320"></canvas>
+                </div>
+            </section>
+
+            <section class="card-panel">
+                <h3><i class="fas fa-calculator"></i> Memoria de Cálculo</h3>
+                <div class="calc-memory" id="calcMemory"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="sim-footer">
+        <a href="https://proyectos.emiliocolor.com" target="_blank" rel="noopener noreferrer" class="footer-link-btn">
+            <span>Contáctanos o cotiza un proyecto similar</span>
+            <i class="fas fa-arrow-right"></i>
+        </a>
+    </footer>
+
+    <script>
+        const G = 9.81;
+
+        function cerrarSesion() {
+            if (confirm('¿Está seguro que desea cerrar la sesión?')) {
+                sessionStorage.removeItem('simuladorAutorizado');
+                alert('Sesión cerrada correctamente.');
+                window.location.href = 'login.html';
+            }
+        }
+
+        function abrirInstrucciones() {
+            document.getElementById('instruccionesModal').classList.add('open');
+        }
+
+        function cerrarInstrucciones() {
+            document.getElementById('instruccionesModal').classList.remove('open');
+        }
+
+        document.getElementById('instruccionesModal').addEventListener('click', function(e) {
+            if (e.target === this) cerrarInstrucciones();
+        });
+
+        // s = 0 -> Punto A, s = 0.65 -> Punto B (base), s = 1.0 -> Punto C
+        const S_POINT_B = 0.65;
+
+        const state = {
+            mass: 8,
+            heightA: 20,
+            velA: 7,
+            heightC: 8,
+            trackParam: 0,
+            isAnimating: false,
+            animId: null,
+            lastTs: null
+        };
+
+        const massRange = document.getElementById('massRange');
+        const heightARange = document.getElementById('heightARange');
+        const velARange = document.getElementById('velARange');
+        const heightCRange = document.getElementById('heightCRange');
+
+        const massDisplay = document.getElementById('massDisplay');
+        const heightADisplay = document.getElementById('heightADisplay');
+        const velADisplay = document.getElementById('velADisplay');
+        const heightCDisplay = document.getElementById('heightCDisplay');
+
+        const telemetryVB = document.getElementById('telemetryVB');
+        const telemetryETotal = document.getElementById('telemetryETotal');
+        const telemetryKA = document.getElementById('telemetryKA');
+        const telemetryUA = document.getElementById('telemetryUA');
+        const telemetryVC = document.getElementById('telemetryVC');
+        const telemetryKB = document.getElementById('telemetryKB');
+
+        const calcMemory = document.getElementById('calcMemory');
+        const simCanvas = document.getElementById('simCanvas');
+        const energyCanvas = document.getElementById('energyCanvas');
+
+        function setupHiDPICanvas(canvas, logicalWidth, logicalHeight) {
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = logicalWidth * dpr;
+            canvas.height = logicalHeight * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            return { ctx, w: logicalWidth, h: logicalHeight };
+        }
+
+        const simSetup = setupHiDPICanvas(simCanvas, 840, 360);
+        const engSetup = setupHiDPICanvas(energyCanvas, 440, 320);
+
+        function drawGrid(ctx, w, h, step = 20) {
+            ctx.save();
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+            bgGrad.addColorStop(0, '#f8fafc');
+            bgGrad.addColorStop(1, '#f1f5f9');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = 'rgba(203, 213, 225, 0.45)';
+            ctx.lineWidth = 0.75;
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += step) {
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, h);
+            }
+            for (let y = 0; y <= h; y += step) {
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+            }
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += step * 5) {
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, h);
+            }
+            for (let y = 0; y <= h; y += step * 5) {
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+            }
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawArrow(ctx, x1, y1, x2, y2, color, width = 3, headLen = 13, dashed = false) {
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const len = Math.hypot(dx, dy);
+            if (len < 2) return;
+
+            const angle = Math.atan2(dy, dx);
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = width;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            if (dashed) ctx.setLineDash([6, 4]);
+
+            const lineEndX = x2 - (headLen * 0.7) * Math.cos(angle);
+            const lineEndY = y2 - (headLen * 0.7) * Math.sin(angle);
+
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(lineEndX, lineEndY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.beginPath();
+            ctx.moveTo(x2, y2);
+            ctx.lineTo(
+                x2 - headLen * Math.cos(angle - Math.PI / 6.5),
+                y2 - headLen * Math.sin(angle - Math.PI / 6.5)
+            );
+            ctx.lineTo(
+                x2 - (headLen * 0.75) * Math.cos(angle),
+                y2 - (headLen * 0.75) * Math.sin(angle)
+            );
+            ctx.lineTo(
+                x2 - headLen * Math.cos(angle + Math.PI / 6.5),
+                y2 - headLen * Math.sin(angle + Math.PI / 6.5)
+            );
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawPillBadge(ctx, text, x, y, bgColor, textColor = '#ffffff') {
+            ctx.save();
+            ctx.font = '600 11.5px "JetBrains Mono", monospace';
+            const metrics = ctx.measureText(text);
+            const padX = 9;
+            const boxW = metrics.width + padX * 2;
+            const boxH = 22;
+            const rx = x - boxW / 2;
+            const ry = y - boxH / 2;
+
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.12)';
+            ctx.shadowBlur = 6;
+            ctx.shadowOffsetY = 2;
+
+            ctx.fillStyle = bgColor;
+            ctx.beginPath();
+            ctx.roundRect(rx, ry, boxW, boxH, 6);
+            ctx.fill();
+
+            ctx.shadowColor = 'transparent';
+            ctx.fillStyle = textColor;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, x, y + 0.5);
+            ctx.restore();
+        }
+
+        function toggleFundamento() {
+            const btn = document.getElementById('fundamentoBtn');
+            const panel = document.getElementById('fundamentoPanel');
+            const isOpen = panel.classList.toggle('open');
+            btn.classList.toggle('open', isOpen);
+            btn.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        function calcular() {
+            const kA = 0.5 * state.mass * state.velA * state.velA;
+            const uA = state.mass * G * state.heightA;
+            const eTotal = kA + uA;
+
+            // En el punto B (hB = 0)
+            const vB = Math.sqrt(state.velA * state.velA + 2 * G * state.heightA);
+            const kB = eTotal;
+
+            // En el punto C (hC)
+            const uC = state.mass * G * state.heightC;
+            const kC = Math.max(0, eTotal - uC);
+            const vC = Math.sqrt((2 * kC) / state.mass);
+
+            // Altura y velocidad en el parámetro actual s de la pista
+            let currentH = 0;
+            if (state.trackParam <= S_POINT_B) {
+                const u = state.trackParam / S_POINT_B; // 0 en A, 1 en B
+                currentH = state.heightA * Math.pow(1 - u, 2);
+            } else {
+                const u = (state.trackParam - S_POINT_B) / (1 - S_POINT_B); // 0 en B, 1 en C
+                currentH = state.heightC * Math.pow(u, 2);
+            }
+
+            const currentU = state.mass * G * currentH;
+            const currentK = Math.max(0, eTotal - currentU);
+            const currentV = Math.sqrt((2 * currentK) / state.mass);
+
+            return {
+                kA, uA, eTotal, vB, kB, uC, kC, vC,
+                currentH, currentU, currentK, currentV
+            };
+        }
+
+        function updateUI() {
+            const calc = calcular();
+
+            telemetryVB.innerHTML = `${calc.vB.toFixed(2)} <span class="unit">m/s</span>`;
+            telemetryETotal.innerHTML = `${calc.eTotal.toFixed(2)} <span class="unit">J</span>`;
+            telemetryKA.innerHTML = `${calc.kA.toFixed(2)} <span class="unit">J</span>`;
+            telemetryUA.innerHTML = `${calc.uA.toFixed(2)} <span class="unit">J</span>`;
+            telemetryVC.innerHTML = `${calc.vC.toFixed(2)} <span class="unit">m/s</span>`;
+            telemetryKB.innerHTML = `${calc.kB.toFixed(2)} <span class="unit">J</span>`;
+
+            let labelPos = 'Trayecto';
+            if (Math.abs(state.trackParam) < 0.02) labelPos = 'Punto A';
+            else if (Math.abs(state.trackParam - S_POINT_B) < 0.02) labelPos = 'Punto B';
+            else if (Math.abs(state.trackParam - 1) < 0.02) labelPos = 'Punto C';
+
+            document.getElementById('trackProgressBadge').textContent =
+                `Posición: ${labelPos} (h = ${calc.currentH.toFixed(1)} m | v = ${calc.currentV.toFixed(2)} m/s)`;
+
+            calcMemory.innerHTML = `
+                <div class="line"><span class="highlight">Energía mecánica en A:</span> E_A = ½ m v_A² + m g h_A = ${calc.kA.toFixed(2)} J + ${calc.uA.toFixed(2)} J = ${calc.eTotal.toFixed(2)} J</div>
+                <div class="line"><span class="highlight">Conservación (A → B):</span> ½ m v_A² + m g h_A = ½ m v_B² + 0  ⇒  v_B = √(v_A² + 2 g h_A)</div>
+                <div class="line"><span class="highlight">Sustitución en B:</span> v_B = √((${state.velA} m/s)² + 2 · ${G} m/s² · ${state.heightA} m) = <span class="result">${calc.vB.toFixed(2)} m/s</span></div>
+                <div class="line"><span class="highlight">Rapidez al subir a C (h_C = ${state.heightC} m):</span> v_C = √(v_A² + 2 g (h_A - h_C)) = ${calc.vC.toFixed(2)} m/s</div>
+                <br>
+                <div class="line" style="color:#64748b; font-size:0.78rem;">Estado actual (${labelPos}): h = ${calc.currentH.toFixed(1)} m | K = ${calc.currentK.toFixed(1)} J | U = ${calc.currentU.toFixed(1)} J | v = ${calc.currentV.toFixed(2)} m/s</div>
+            `;
+
+            drawSimulation(calc);
+            drawEnergyBars(calc);
+        }
+
+        function getTrackPoint(s, geom) {
+            const { xA, yA, xB, yB, xC, yC } = geom;
+            if (s <= S_POINT_B) {
+                const u = s / S_POINT_B;
+                const x = xA + (xB - xA) * u;
+                const y = yB - (yB - yA) * Math.pow(1 - u, 2);
+                const dx = (xB - xA) / S_POINT_B;
+                const dy = 2 * (yB - yA) * (1 - u) / S_POINT_B;
+                return { x, y, angle: Math.atan2(dy, dx) };
+            } else {
+                const u = (s - S_POINT_B) / (1 - S_POINT_B);
+                const x = xB + (xC - xB) * u;
+                const y = yB - (yB - yC) * Math.pow(u, 2);
+                const dx = (xC - xB) / (1 - S_POINT_B);
+                const dy = -2 * (yB - yC) * u / (1 - S_POINT_B);
+                return { x, y, angle: Math.atan2(dy, dx) };
+            }
+        }
+
+        function drawCart(ctx, pt, angle, isGhost = false) {
+            ctx.save();
+            ctx.translate(pt.x, pt.y);
+            ctx.rotate(angle);
+
+            const cartW = 34;
+            const cartH = 14;
+            const wheelR = 4.2;
+
+            if (isGhost) {
+                ctx.strokeStyle = '#94a3b8';
+                ctx.fillStyle = 'rgba(203, 213, 225, 0.35)';
+                ctx.setLineDash([3, 3]);
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.roundRect(-cartW / 2, -wheelR * 2 - cartH, cartW, cartH, 4);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+                return;
+            }
+
+            // Ruedas del carrito
+            ctx.fillStyle = '#0f172a';
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.arc(-cartW * 0.28, -wheelR, wheelR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(cartW * 0.28, -wheelR, wheelR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Cuerpo del carrito
+            const grad = ctx.createLinearGradient(0, -wheelR * 2 - cartH, 0, -wheelR * 2);
+            grad.addColorStop(0, '#10b981');
+            grad.addColorStop(1, '#047857');
+            ctx.fillStyle = grad;
+            ctx.strokeStyle = '#064e3b';
+            ctx.lineWidth = 1.8;
+
+            ctx.beginPath();
+            ctx.roundRect(-cartW / 2, -wheelR * 2 - cartH, cartW, cartH, 4);
+            ctx.fill();
+            ctx.stroke();
+
+            // Masa impresa en el carrito
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 8.5px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`${state.mass}kg`, 0, -wheelR * 2 - cartH / 2 + 0.5);
+
+            ctx.restore();
+        }
+
+        function drawSimulation(calc) {
+            const { ctx, w, h } = simSetup;
+            ctx.clearRect(0, 0, w, h);
+            drawGrid(ctx, w, h, 20);
+
+            const baseLineY = h - 42;
+            const maxH = Math.max(state.heightA, state.heightC, 10);
+            const usableHeightPx = 225;
+            const pxPerMeter = usableHeightPx / maxH;
+
+            const xA = 165;
+            const yA = baseLineY - state.heightA * pxPerMeter;
+            const xB = 470;
+            const yB = baseLineY;
+            const xC = 665;
+            const yC = baseLineY - state.heightC * pxPerMeter;
+
+            const geom = { xA, yA, xB, yB, xC, yC };
+
+            // Suelo base
+            const groundGrad = ctx.createLinearGradient(0, baseLineY, 0, h);
+            groundGrad.addColorStop(0, '#e2e8f0');
+            groundGrad.addColorStop(1, '#cbd5e1');
+            ctx.fillStyle = groundGrad;
+            ctx.fillRect(0, baseLineY, w, h - baseLineY);
+
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, baseLineY);
+            ctx.lineTo(w, baseLineY);
+            ctx.stroke();
+
+            // Rampa curva A -> B -> C rellena
+            ctx.save();
+            const rampGrad = ctx.createLinearGradient(0, yA, 0, baseLineY);
+            rampGrad.addColorStop(0, '#fef3c7');
+            rampGrad.addColorStop(1, '#fde68a');
+            ctx.fillStyle = rampGrad;
+            ctx.strokeStyle = '#b45309';
+            ctx.lineWidth = 2.5;
+
+            ctx.beginPath();
+            ctx.moveTo(xA - 18, baseLineY);
+            ctx.lineTo(xA - 18, yA);
+            ctx.lineTo(xA, yA);
+
+            const steps = 80;
+            for (let i = 0; i <= steps; i++) {
+                const s = i / steps;
+                const pt = getTrackPoint(s, geom);
+                ctx.lineTo(pt.x, pt.y);
+            }
+
+            ctx.lineTo(xC + 18, yC);
+            ctx.lineTo(xC + 18, baseLineY);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // Etiquetas de los puntos A, B y C
+            ctx.save();
+            ctx.font = '700 13px "Poppins", sans-serif';
+            ctx.fillStyle = '#0f172a';
+            ctx.textAlign = 'center';
+            ctx.fillText('A', xA - 8, yA - 14);
+            ctx.fillText('B', xB, yB + 18);
+            ctx.fillText('C', xC + 8, yC - 14);
+            ctx.restore();
+
+            // Cotas de altura hA y hC
+            if (document.getElementById('showVectorsChk').checked) {
+                // Cota hA
+                const dimAX = xA - 52;
+                ctx.save();
+                ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(xA - 18, yA);
+                ctx.lineTo(dimAX - 8, yA);
+                ctx.moveTo(xA - 18, yB);
+                ctx.lineTo(dimAX - 8, yB);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                drawArrow(ctx, dimAX, yB, dimAX, yA, '#0284c7', 2, 9);
+                drawPillBadge(ctx, `h_A = ${state.heightA} m`, dimAX - 48, (yA + yB) / 2, '#0284c7');
+
+                // Cota hC
+                if (state.heightC > 0) {
+                    const dimCX = xC + 46;
+                    ctx.setLineDash([4, 4]);
+                    ctx.beginPath();
+                    ctx.moveTo(xC + 18, yC);
+                    ctx.lineTo(dimCX + 8, yC);
+                    ctx.moveTo(xC + 18, yB);
+                    ctx.lineTo(dimCX + 8, yB);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    drawArrow(ctx, dimCX, yB, dimCX, yC, '#0284c7', 2, 9);
+                    drawPillBadge(ctx, `h_C = ${state.heightC} m`, dimCX + 52, (yC + yB) / 2, '#0284c7');
+                }
+                ctx.restore();
+            }
+
+            // Carrito fantasma en punto A
+            const ptA = getTrackPoint(0, geom);
+            if (document.getElementById('showGhostChk').checked && state.trackParam > 0.03) {
+                drawCart(ctx, ptA, ptA.angle, true);
+            }
+
+            // Carrito en la posición actual
+            const ptCurr = getTrackPoint(state.trackParam, geom);
+            drawCart(ctx, ptCurr, ptCurr.angle, false);
+
+            // Vector velocidad tangencial
+            if (document.getElementById('showVectorsChk').checked && calc.currentV > 0.1) {
+                const vLen = Math.min(72, Math.max(24, calc.currentV * 2.5));
+                const nx = Math.sin(ptCurr.angle);
+                const ny = -Math.cos(ptCurr.angle);
+                const startX = ptCurr.x + nx * 14;
+                const startY = ptCurr.y + ny * 14;
+                const endX = startX + Math.cos(ptCurr.angle) * vLen;
+                const endY = startY + Math.sin(ptCurr.angle) * vLen;
+
+                drawArrow(ctx, startX, startY, endX, endY, '#16a34a', 2.8, 10);
+                drawPillBadge(ctx, `v=${calc.currentV.toFixed(1)} m/s`, endX + 38, endY - 14, '#16a34a');
+            }
+
+            // Tarjetas flotantes de resumen en la parte superior derecha
+            drawPillBadge(ctx, `v_B = ${calc.vB.toFixed(2)} m/s`, w - 115, 32, '#16a34a');
+            drawPillBadge(ctx, `v_A = ${state.velA.toFixed(1)} m/s`, w - 115, 62, '#2563eb');
+            drawPillBadge(ctx, `E = ${calc.eTotal.toFixed(0)} J`, w - 115, 92, '#475569');
+        }
+
+        function drawEnergyBars(calc) {
+            const { ctx, w, h } = engSetup;
+            ctx.clearRect(0, 0, w, h);
+            drawGrid(ctx, w, h, 20);
+
+            const baseY = h - 46;
+            const maxBarH = 195;
+            const maxEnergy = Math.max(calc.eTotal, 100);
+
+            const groups = [
+                { label: 'Punto A', K: calc.kA, U: calc.uA, cx: 95 },
+                { label: 'Punto B', K: calc.kB, U: 0, cx: 220 },
+                { label: 'Punto C', K: calc.kC, U: calc.uC, cx: 345 }
+            ];
+
+            // Línea base del gráfico
+            ctx.save();
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(35, baseY);
+            ctx.lineTo(w - 35, baseY);
+            ctx.stroke();
+
+            // Línea horizontal de energía total constante E
+            const totalY = baseY - (calc.eTotal / maxEnergy) * maxBarH;
+            ctx.setLineDash([5, 4]);
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(35, totalY);
+            ctx.lineTo(w - 35, totalY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            const barW = 28;
+            groups.forEach(g => {
+                const hK = (g.K / maxEnergy) * maxBarH;
+                const hU = (g.U / maxEnergy) * maxBarH;
+
+                // Barra Cinética (K) - verde
+                ctx.fillStyle = '#16a34a';
+                ctx.strokeStyle = '#14532d';
+                ctx.lineWidth = 1.2;
+                if (hK > 1) {
+                    ctx.fillRect(g.cx - barW - 3, baseY - hK, barW, hK);
+                    ctx.strokeRect(g.cx - barW - 3, baseY - hK, barW, hK);
+                }
+
+                // Barra Potencial (U) - naranja
+                ctx.fillStyle = '#ea580c';
+                ctx.strokeStyle = '#7c2d12';
+                if (hU > 1) {
+                    ctx.fillRect(g.cx + 3, baseY - hU, barW, hU);
+                    ctx.strokeRect(g.cx + 3, baseY - hU, barW, hU);
+                }
+
+                // Etiqueta del punto
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '700 11.5px "Inter", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(g.label, g.cx, baseY + 18);
+            });
+            ctx.restore();
+
+            // Leyenda superior
+            drawPillBadge(ctx, `K (Cinética)`, 95, 26, '#16a34a');
+            drawPillBadge(ctx, `U (Potencial)`, 220, 26, '#ea580c');
+            drawPillBadge(ctx, `E = ${calc.eTotal.toFixed(0)} J`, 350, 26, '#2563eb');
+        }
+
+        function animateTrackStep(ts) {
+            if (!state.isAnimating) return;
+            if (!state.lastTs) state.lastTs = ts;
+            const dt = (ts - state.lastTs) / 1000;
+            state.lastTs = ts;
+
+            state.trackParam += dt * 0.35;
+            if (state.trackParam >= 1) {
+                state.trackParam = 1;
+                state.isAnimating = false;
+                document.getElementById('btnAnimateTrack').innerHTML = '<i class="fas fa-play"></i> Animar Recorrido';
+            }
+            updateUI();
+            if (state.isAnimating) {
+                state.animId = requestAnimationFrame(animateTrackStep);
+            }
+        }
+
+        function toggleTrackAnimation() {
+            const btn = document.getElementById('btnAnimateTrack');
+            if (state.isAnimating) {
+                state.isAnimating = false;
+                cancelAnimationFrame(state.animId);
+                btn.innerHTML = '<i class="fas fa-play"></i> Continuar';
+            } else {
+                if (state.trackParam >= 0.99) state.trackParam = 0;
+                state.isAnimating = true;
+                state.lastTs = null;
+                btn.innerHTML = '<i class="fas fa-pause"></i> Pausar';
+                state.animId = requestAnimationFrame(animateTrackStep);
+            }
+        }
+
+        function setTrackToPointA() {
+            state.isAnimating = false;
+            cancelAnimationFrame(state.animId);
+            document.getElementById('btnAnimateTrack').innerHTML = '<i class="fas fa-play"></i> Animar Recorrido';
+            state.trackParam = 0;
+            updateUI();
+        }
+
+        function updateAll() {
+            state.mass = Number(massRange.value);
+            state.heightA = Number(heightARange.value);
+            state.velA = Number(velARange.value);
+            state.heightC = Number(heightCRange.value);
+
+            massDisplay.textContent = state.mass + ' kg';
+            heightADisplay.textContent = state.heightA + ' m';
+            velADisplay.textContent = state.velA + ' m/s';
+            heightCDisplay.textContent = state.heightC + ' m';
+
+            updateUI();
+        }
+
+        function resetValues() {
+            state.isAnimating = false;
+            cancelAnimationFrame(state.animId);
+            document.getElementById('btnAnimateTrack').innerHTML = '<i class="fas fa-play"></i> Animar Recorrido';
+            state.trackParam = 0;
+
+            massRange.value = 8;
+            heightARange.value = 20;
+            velARange.value = 7;
+            heightCRange.value = 8;
+
+            updateAll();
+        }
+
+        massRange.addEventListener('input', updateAll);
+        heightARange.addEventListener('input', updateAll);
+        velARange.addEventListener('input', updateAll);
+        heightCRange.addEventListener('input', updateAll);
+
+        updateAll();
+    </script>
+</body>
+</html>
